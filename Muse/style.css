@@ -1,0 +1,220 @@
+:root {
+  --black: #090507;
+  --cherry: #8E1738;
+  --bright-red: #ED416B;
+  --powder-pink: #F3B8C6;
+  --champagne: #E8C9A8;
+
+  
+  --font-title: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-elegant: 'Italiana', 'Didot', Georgia, serif;
+  --font-script: 'Parisienne', 'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', cursive;
+  --font-small: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* pas de défilement */
+  background: var(--black);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-small);
+  font-weight: 300;
+  color: var(--powder-pink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+#stage {
+  --unit: 3.6px;
+  position: relative;
+  overflow: hidden;
+  width: min(100vw, calc(100vh * 9 / 16));
+  height: min(100vh, calc(100vw * 16 / 9));
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(100dvh, calc(100vw * 16 / 9));
+  background: var(--black);
+}
+@media (max-width: 600px) {
+  #stage { width: 100vw; height: 100vh; height: 100dvh; }
+}
+
+#particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Scènes ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--unit) * 6);
+  padding: max(8%, env(safe-area-inset-top)) 9% max(8%, env(safe-area-inset-bottom));
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.2s ease, visibility 0s 1.2s;
+}
+.scene.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 1.4s ease .2s, visibility 0s;
+}
+
+
+.appear, .name { opacity: 0; }
+.scene.played .appear { animation: fade-up 1.8s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- Textes ---------- */
+.intro-text { font-family: var(--font-title); font-style: italic; font-size: calc(var(--unit) * 6.4); line-height: 1.4; }
+.reveal-text { font-family: var(--font-elegant); font-size: calc(var(--unit) * 8); letter-spacing: .06em; }
+
+.name, .final-name { font-family: var(--font-script); color: #ffd9e2; }
+.name { font-size: calc(var(--unit) * 27); line-height: 1.1; }
+.scene.played .name {
+  animation:
+    name-focus 2.6s cubic-bezier(.2, .7, .2, 1) var(--delay) forwards,
+    name-glow 3s ease-in-out calc(var(--delay) + 2.6s) infinite alternate;
+}
+@keyframes name-focus {
+  from { opacity: 0; letter-spacing: .3em; transform: scale(1.12); filter: blur(14px); }
+  to   { opacity: 1; letter-spacing: 0; transform: none; filter: blur(0); }
+}
+@keyframes name-glow {
+  from { text-shadow: 0 0 calc(var(--unit) * 2) rgba(237, 65, 107, .35); }
+  to   { text-shadow: 0 0 calc(var(--unit) * 7) rgba(237, 65, 107, .85), 0 0 calc(var(--unit) * 14) rgba(142, 23, 56, .6); }
+}
+
+#message { font-family: var(--font-title); font-size: calc(var(--unit) * 4.5); line-height: 1.75; color: #fbe3ea; }
+#message .paragraph { display: block; margin-bottom: 1.3em; }
+#message .letter { opacity: 0; transition: opacity .7s ease; } /* toutes les lettres existent déjà : le texte ne "saute" pas */
+#message .letter.shown { opacity: 1; }
+
+.final-title { font-family: var(--font-elegant); font-size: calc(var(--unit) * 7.4); line-height: 1.2; letter-spacing: .04em; }
+.final-name { display: block; font-size: calc(var(--unit) * 22); text-shadow: 0 0 calc(var(--unit) * 5) rgba(237, 65, 107, .7); }
+.final-wish { font-family: var(--font-title); font-style: italic; font-size: calc(var(--unit) * 4.8); color: var(--champagne); }
+
+/* "Je t'aime" écrit à la main : un masque dégradé se déplace de gauche à droite et révèle le texte,
+   avec un bord doux, comme une plume qui avance. */
+.handwritten {
+  font-family: var(--font-script);
+  font-size: calc(var(--unit) * 14);
+  line-height: 1;
+  color: #ffd9e2;
+  text-shadow: 0 0 calc(var(--unit) * 3) rgba(237, 65, 107, .55);
+  rotate: -3deg;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+.handwritten.writing { animation: write-by-hand 3s cubic-bezier(.45, .05, .35, 1) forwards; }
+@keyframes write-by-hand {
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+.signature { font-family: var(--font-script); font-size: calc(var(--unit) * 11); color: var(--champagne); rotate: -4deg; }
+
+.button {
+  font-family: var(--font-elegant);
+  font-size: calc(var(--unit) * 4.4);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  background: rgba(142, 23, 56, .18);
+  border: 1px solid rgba(232, 201, 168, .55);
+  border-radius: 99px;
+  padding: 1.1em 2.2em;
+  cursor: pointer;
+  transition: box-shadow .4s, background .4s;
+}
+.button:hover, .button:focus-visible { background: rgba(237, 65, 107, .25); box-shadow: 0 0 28px rgba(237, 65, 107, .45); outline: none; }
+.replay-button { font-size: calc(var(--unit) * 3.4); padding: .9em 1.8em; }
+
+/* ---------- Cœurs ---------- */
+.big-heart, .small-heart { aspect-ratio: 100 / 90; filter: drop-shadow(0 0 calc(var(--unit) * 5) rgba(237, 65, 107, .6)); }
+.big-heart { width: calc(var(--unit) * 46); opacity: 0; }
+.small-heart { width: calc(var(--unit) * 15); }
+.big-heart svg, .small-heart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.scene.played .big-heart { animation: heart-in 1.3s ease-out forwards, heartbeat 1.15s ease-in-out 1.3s infinite; }
+.scene.played .big-heart.exploding { animation: heart-explode .6s ease-in forwards; }
+.scene.played .small-heart { animation: fade-up 1.6s ease-out var(--delay) both, heartbeat 1.6s ease-in-out calc(var(--delay) + 1.6s) infinite; }
+
+@keyframes heart-in { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes heartbeat { /* deux battements rapprochés, puis une pause */
+  0%, 70%, 100% { transform: scale(1); }
+  15% { transform: scale(1.14); filter: drop-shadow(0 0 calc(var(--unit) * 10) rgba(237, 65, 107, .95)); }
+  30% { transform: scale(1.02); }
+  45% { transform: scale(1.1); filter: drop-shadow(0 0 calc(var(--unit) * 8) rgba(237, 65, 107, .85)); }
+}
+@keyframes heart-explode {
+  0%   { transform: scale(1.1); opacity: 1; }
+  35%  { transform: scale(1.35); filter: brightness(2) drop-shadow(0 0 40px var(--bright-red)); }
+  100% { transform: scale(1.9); opacity: 0; filter: brightness(3) blur(6px); }
+}
+
+#flash {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 205, 220, .8), rgba(237, 65, 107, .3) 35%, transparent 65%);
+}
+#flash.on { animation: flash 1s ease-out; }
+@keyframes flash { 0% { opacity: 0; transform: scale(.4); } 12% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+
+
+.photo-frame {
+  position: relative;
+  width: calc(var(--unit) * 44);
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 14px 14px; /* forme d'arche */
+  border: 1px solid rgba(232, 201, 168, .5);
+  box-shadow: 0 0 calc(var(--unit) * 8) rgba(142, 23, 56, .55);
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; filter: saturate(.8) contrast(1.05) brightness(.82); }
+.photo-frame::after { /* voile sombre et rouge cerise */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(to top, rgba(9, 5, 7, .85), transparent 60%), linear-gradient(160deg, rgba(142, 23, 56, .3), transparent 55%);
+}
+.mini-heart { position: absolute; left: var(--left); bottom: 6%; z-index: 1; opacity: 0; font-size: calc(var(--unit) * 4); color: var(--bright-red); }
+.scene.played .mini-heart { animation: float-up 5s ease-in var(--delay) infinite; }
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(0); }
+  20%  { opacity: .75; }
+  to   { opacity: 0; transform: translateY(calc(var(--unit) * -22)); }
+}
+
+
+#sound-button {
+  position: absolute; z-index: 5; top: calc(env(safe-area-inset-top) + 12px); right: 12px;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(232, 201, 168, .45); background: rgba(9, 5, 7, .4);
+  color: var(--champagne); font-size: 18px; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 1.2s;
+}
+#sound-button.available { opacity: .8; pointer-events: auto; }
+#sound-button.muted { opacity: .45; }
+#sound-button.muted::after { content: ""; position: absolute; left: 9px; top: 19px; width: 22px; height: 1px; background: currentColor; transform: rotate(-45deg); }
+#sound-button:focus-visible { outline: 2px solid var(--bright-red); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

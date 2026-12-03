@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090507">
+  <title>Pour Muse ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@0;1&family=Italiana&family=Montserrat:wght@300&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="heart-gradient" cx=".38" cy=".3" r=".8">
+        <stop offset="0" stop-color="#ff7d9c"/><stop offset=".45" stop-color="#ED416B"/><stop offset="1" stop-color="#8E1738"/>
+      </radialGradient>
+      <symbol id="heart" viewBox="0 0 100 90">
+        <path fill="url(#heart-gradient)" d="M50 86C10 56 0 36 0 23 0 9 11 0 25 0c11 0 21 6 25 16C54 6 64 0 75 0c14 0 25 9 25 23 0 13-10 33-50 63z"/>
+        <path fill="#fff" opacity=".22" d="M14 24c0-8 6-14 14-14 5 0 9 2 11 5-8-1-16 3-20 11-3 5-3 10-4 14-1-4-1-10-1-16z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="stage">
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <section class="scene" id="scene-intro">
+      <p class="intro-text appear" style="--delay:1s">Aujourd’hui, le monde a une raison de sourire un peu plus…</p>
+      <button class="button appear" id="start-button" style="--delay:3.6s">Découvrir ta surprise</button>
+    </section>
+
+    <section class="scene" id="scene-heart" aria-hidden="true">
+      <div class="big-heart"><svg viewBox="0 0 100 90"><use href="#heart" width="100" height="90"/></svg></div>
+    </section>
+
+    <section class="scene" id="scene-reveal">
+      <p class="reveal-text appear" style="--delay:.8s">C’est ton jour,</p>
+      <p class="name" style="--delay:2.4s">Muse ❤️</p>
+    </section>
+
+    <section class="scene" id="scene-message">
+      
+      <figure class="photo-frame appear" style="--delay:.3s">
+        <img id="photo" src="assets/images/muse.jpeg" alt="Muse">
+        <span class="mini-heart" style="--left:6%;--delay:0s">♥</span>
+        <span class="mini-heart" style="--left:24%;--delay:1.6s">♥</span>
+        <span class="mini-heart" style="--left:44%;--delay:3.1s">♥</span>
+        <span class="mini-heart" style="--left:63%;--delay:.8s">♥</span>
+        <span class="mini-heart" style="--left:82%;--delay:2.3s">♥</span>
+        <span class="mini-heart" style="--left:94%;--delay:3.9s">♥</span>
+      </figure>
+      <p id="message"></p>
+      <p class="handwritten" id="handwritten-love">Je t’aime</p>
+    </section>
+
+    <section class="scene" id="scene-final">
+      <p class="final-title appear" style="--delay:.6s">Joyeux anniversaire,<span class="final-name">Muse ❤️</span></p>
+      <p class="final-wish appear" style="--delay:2.8s">Que la vie te réserve de belles choses.</p>
+      <div class="small-heart appear" style="--delay:4.2s"><svg viewBox="0 0 100 90"><use href="#heart" width="100" height="90"/></svg></div>
+      <p class="signature appear" style="--delay:5.8s">Dav</p>
+      <button class="button replay-button appear" id="replay-button" style="--delay:9s">Revoir</button>
+    </section>
+
+    <div id="flash"></div>
+    <button id="sound-button" aria-label="Couper le son" aria-pressed="false">♪</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
